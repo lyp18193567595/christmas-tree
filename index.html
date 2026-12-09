@@ -60,6 +60,50 @@
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
         .highlight { color: #8844ff; font-weight: 600; padding: 0 4px; }
+
+        /* 左侧手势说明：彩色轮播 + 轻微闪烁 */
+        .instruction-line {
+            display: block;
+            animation: neonCycle 4.2s linear infinite, textFlicker 2.6s ease-in-out infinite alternate;
+            will-change: color, text-shadow, opacity;
+        }
+        .instructions .instruction-line:nth-child(1) { animation-delay: 0s, 0s; }
+        .instructions .instruction-line:nth-child(2) { animation-delay: -1.05s, -0.5s; }
+        .instructions .instruction-line:nth-child(3) { animation-delay: -2.1s, -1s; }
+        .instructions .instruction-line:nth-child(4) { animation-delay: -3.15s, -1.5s; }
+
+        .instruction-line .highlight {
+            font-weight: 700;
+            animation: highlightCycle 3.4s linear infinite;
+        }
+
+        @keyframes neonCycle {
+            0%   { color: #ff6b8a; text-shadow: 0 0 6px rgba(255, 107, 138, 0.65); }
+            25%  { color: #ffd166; text-shadow: 0 0 10px rgba(255, 209, 102, 0.75); }
+            50%  { color: #5eead4; text-shadow: 0 0 6px rgba(94, 234, 212, 0.65); }
+            75%  { color: #60a5fa; text-shadow: 0 0 10px rgba(96, 165, 250, 0.75); }
+            100% { color: #c084fc; text-shadow: 0 0 6px rgba(192, 132, 252, 0.65); }
+        }
+
+        @keyframes highlightCycle {
+            0%   { color: #fff; text-shadow: 0 0 8px rgba(255, 255, 255, 0.7); }
+            33%  { color: #ff8fab; text-shadow: 0 0 12px rgba(255, 143, 171, 0.85); }
+            66%  { color: #7dd3fc; text-shadow: 0 0 12px rgba(125, 211, 252, 0.85); }
+            100% { color: #fff; text-shadow: 0 0 8px rgba(255, 255, 255, 0.7); }
+        }
+
+        @keyframes textFlicker {
+            0%, 100% { opacity: 1; }
+            42% { opacity: 0.78; }
+            55% { opacity: 0.94; }
+            70% { opacity: 0.82; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .instruction-line,
+            .instruction-line .highlight { animation: none; }
+        }
+
         #status-text { margin-bottom: 12px; font-size: 1.1rem; color: #fff; font-weight: 500; display: flex; align-items: center; gap: 8px;}
         .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #555; display: inline-block;}
 
@@ -348,15 +392,15 @@
             <div id="status-text"><span class="status-dot" id="status-dot"></span><span id="status-msg">初始化引擎...</span></div>
             <div class="instructions">
                 <div class="desktop-instructions">
-                    • <span class="highlight">握拳</span> : 聚合圣诞树<br/>
-                    • <span class="highlight">张手</span> : 星云散开<br/>
-                    • <span class="highlight">挥动</span> : 旋转视图 (仅散开时)<br/>
-                    • <span class="highlight">捏合</span> : 抓取照片 (需上传)
+                    <span class="instruction-line">• <span class="highlight">握拳</span> : 聚合圣诞树</span>
+                    <span class="instruction-line">• <span class="highlight">张手</span> : 星云散开</span>
+                    <span class="instruction-line">• <span class="highlight">挥动</span> : 旋转视图 (仅散开时)</span>
+                    <span class="instruction-line">• <span class="highlight">捏合</span> : 抓取照片 (需上传)</span>
                 </div>
                 <div class="mobile-instructions" style="display: none;">
-                    • <span class="highlight">短按</span> : 切换树形/星云<br/>
-                    • <span class="highlight">滑动</span> : 旋转视图 (星云时)<br/>
-                    • <span class="highlight">长按</span> : 聚焦照片 (需上传)
+                    <span class="instruction-line">• <span class="highlight">短按</span> : 切换树形/星云</span>
+                    <span class="instruction-line">• <span class="highlight">滑动</span> : 旋转视图 (星云时)</span>
+                    <span class="instruction-line">• <span class="highlight">长按</span> : 聚焦照片 (需上传)</span>
                 </div>
             </div>
             <button id="upload-btn" onclick="document.getElementById('file-input').click()">上传纪念照片</button>
