@@ -446,6 +446,15 @@
         // 星星挂件统一金色（不随主题换色）
         const STAR_GOLD = { color: 0xffc94d, emissive: 0xff9e24 };
 
+        // 背景星空颜色：跟随主题按钮切换
+        const STAR_FIELD_COLORS = {
+            classic: 0xffc247,
+            cyber: 0xa78bfa,
+            forest: 0x5ddc7a,
+            sunset: 0xff9d4d,
+            ice: 0xa5e8ff
+        };
+
         // --- 主题配置 ---
         const THEMES = {
             classic: {
@@ -660,7 +669,10 @@
             if (materials.dust) {
                 materials.dust.color.setHex(theme.materials.dust);
             }
-            // 背景星空固定为金色五角星贴图，不随主题改色
+            // 背景星空跟随主题换色（树上挂件仍固定金色）
+            if (materials.stars) {
+                materials.stars.color.setHex(STAR_FIELD_COLORS[currentTheme] || 0xffc247);
+            }
             
             // 更新照片边框
             photoMeshes.forEach(mesh => {
@@ -972,7 +984,7 @@
             mainGroup.add(dustSystem);
         }
 
-        // 背景星空：金色五角星贴图（带柔光）
+        // 背景星空：白色五角星贴图（颜色由主题决定，带柔光）
         function createStarSpriteTexture() {
             const size = 128;
             const canvas = document.createElement('canvas');
@@ -984,9 +996,9 @@
 
             // 柔光底
             const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, size / 2);
-            glow.addColorStop(0, 'rgba(255, 238, 178, 0.55)');
-            glow.addColorStop(0.35, 'rgba(255, 200, 96, 0.22)');
-            glow.addColorStop(1, 'rgba(255, 170, 60, 0)');
+            glow.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+            glow.addColorStop(0.35, 'rgba(255, 255, 255, 0.22)');
+            glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
             ctx.fillStyle = glow;
             ctx.fillRect(0, 0, size, size);
 
@@ -1004,13 +1016,13 @@
             }
             ctx.closePath();
 
-            ctx.shadowColor = 'rgba(255, 210, 120, 0.9)';
+            ctx.shadowColor = 'rgba(255, 255, 255, 0.9)';
             ctx.shadowBlur = 14;
 
             const fill = ctx.createRadialGradient(cx, cy, 0, cx, cy, outer);
-            fill.addColorStop(0, '#fffbe0');
-            fill.addColorStop(0.55, '#ffd76a');
-            fill.addColorStop(1, '#ff9f2e');
+            fill.addColorStop(0, '#ffffff');
+            fill.addColorStop(0.55, '#ffffff');
+            fill.addColorStop(1, '#e8e8e8');
             ctx.fillStyle = fill;
             ctx.fill();
 
@@ -1031,7 +1043,7 @@
             geo.setAttribute('aPhase', new THREE.Float32BufferAttribute(phase, 1));
 
             materials.stars = new THREE.PointsMaterial({
-                color: 0xffffff,
+                color: STAR_FIELD_COLORS[currentTheme] || 0xffc247,
                 map: createStarSpriteTexture(),
                 size: 16.0,
                 transparent: true,
